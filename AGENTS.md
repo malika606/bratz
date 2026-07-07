@@ -27,7 +27,6 @@ When applicable, run:
 npm run lint
 npm run typecheck
 npm run build
-```
 
 If a command does not exist yet, report that clearly and do not pretend it passed.
 
