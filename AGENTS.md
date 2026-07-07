@@ -27,3 +27,58 @@ When applicable, run:
 npm run lint
 npm run typecheck
 npm run build
+```
+
+If a command does not exist yet, report that clearly and do not pretend it passed.
+
+Product constraints
+
+BRATZ must use a rules-first approach.
+
+Workout generation should not be random AI output. It should be based on:
+
+training templates;
+readiness check;
+safety rules;
+user preferences;
+workout history.
+
+AI may explain, motivate, analyze, and personalize language, but should not override safety logic.
+
+User-facing language
+
+All user-facing UI text must be Russian.
+
+Avoid English words in:
+
+buttons;
+screens;
+notifications;
+bot messages;
+workout explanations;
+user-visible errors.
+Safety rules
+
+If the user reports pain, dizziness, weakness, cold sweat, very low energy, or not eating before a heavy lower-body workout, the system must not recommend a heavy legs/glutes session.
+
+Offer:
+
+lighter workout;
+upper-body workout;
+recovery;
+mini-workout;
+rescheduling;
+food/water reminder.
+Review guidelines
+
+When reviewing code, check:
+
+Does the implementation match the product spec?
+Is user-facing text fully Russian?
+Is the workout logic rules-based?
+Are safety constraints respected?
+Are components reasonably small and reusable?
+Are types clear?
+Are there no secrets committed?
+Does build/typecheck/lint pass?
+Did the task stay inside MVP scope?
