@@ -1,0 +1,116 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export function PageHeader({
+  eyebrow,
+  title,
+  description
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <div className="space-y-3">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
+        {eyebrow}
+      </p>
+      <div className="space-y-2">
+        <h1 className="text-[2.15rem] font-black leading-[1.02] tracking-[-0.045em] text-[var(--foreground)]">
+          {title}
+        </h1>
+        {description ? (
+          <p className="max-w-sm text-[15px] leading-6 text-[var(--muted)]">
+            {description}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export function SurfaceCard({
+  children,
+  className = "",
+  highlighted = false
+}: {
+  children: ReactNode;
+  className?: string;
+  highlighted?: boolean;
+}) {
+  return (
+    <section
+      className={`rounded-[1.75rem] border p-5 ${
+        highlighted
+          ? "border-[var(--accent)]/35 bg-[linear-gradient(145deg,rgba(194,138,165,0.16),rgba(255,255,255,0.035))]"
+          : "border-white/[0.08] bg-[var(--surface)]"
+      } ${className}`}
+    >
+      {children}
+    </section>
+  );
+}
+
+export function StatusPill({
+  children,
+  tone = "neutral"
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "accent" | "success" | "warning";
+}) {
+  const toneClasses = {
+    neutral: "border-white/10 bg-white/[0.05] text-[var(--soft)]",
+    accent:
+      "border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent-soft)]",
+    success:
+      "border-[var(--success)]/30 bg-[var(--success)]/10 text-[#c8ddca]",
+    warning:
+      "border-[var(--warning)]/30 bg-[var(--warning)]/10 text-[#e8cfac]"
+  };
+
+  return (
+    <span
+      className={`inline-flex min-h-7 items-center rounded-full border px-3 text-[11px] font-bold ${toneClasses[tone]}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function PrimaryLink({
+  children,
+  href,
+  variant = "primary"
+}: {
+  children: ReactNode;
+  href: string;
+  variant?: "primary" | "secondary";
+}) {
+  return (
+    <Link
+      className={`inline-flex min-h-13 w-full items-center justify-center rounded-2xl px-5 text-center text-sm font-extrabold outline-none transition active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] ${
+        variant === "primary"
+          ? "bg-[var(--foreground)] text-[#171319] hover:bg-white"
+          : "border border-white/10 bg-white/[0.05] text-[var(--foreground)] hover:bg-white/[0.08]"
+      }`}
+      href={href}
+    >
+      {children}
+    </Link>
+  );
+}
+
+export function SectionTitle({
+  children,
+  aside
+}: {
+  children: ReactNode;
+  aside?: ReactNode;
+}) {
+  return (
+    <div className="flex items-end justify-between gap-4">
+      <h2 className="text-lg font-extrabold tracking-[-0.02em]">{children}</h2>
+      {aside ? <div className="text-xs text-[var(--muted)]">{aside}</div> : null}
+    </div>
+  );
+}
