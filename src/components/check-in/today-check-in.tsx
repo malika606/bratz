@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { WorkoutPreviewCard } from "@/components/check-in/workout-preview-card";
+import { getWorkoutPreview } from "@/lib/workout-recommendation";
 import {
   availableMinutesOptions,
   currentFeelingOptions,
@@ -199,6 +201,10 @@ function CheckInSummary({
   data: TodayCheckInData;
   onEdit: () => void;
 }) {
+  const workoutPreview = getWorkoutPreview({
+    checkIn: data,
+    plannedFocus: "upper_body"
+  });
   const sorenessSummary = sorenessZones
     .filter((zone) => data.soreness[zone] !== "none")
     .map(
@@ -256,10 +262,12 @@ function CheckInSummary({
 
       <SurfaceCard className="border-dashed bg-transparent">
         <p className="text-sm leading-6 text-[var(--muted)]">
-          Это сводка ответов, а не решение о тренировке. Нагрузка, ограничения и
-          адаптация будут определяться сервером в отдельной задаче.
+          Ответы и предпросмотр существуют только на этом экране. Ничего не
+          отправляется и не сохраняется.
         </p>
       </SurfaceCard>
+
+      <WorkoutPreviewCard preview={workoutPreview} />
 
       <button
         className="min-h-13 w-full rounded-2xl border border-white/10 bg-white/[0.05] px-5 text-sm font-extrabold text-[var(--foreground)] outline-none hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
