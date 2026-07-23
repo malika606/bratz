@@ -67,14 +67,19 @@ Server-side placeholders for future work:
 ```text
 src/
   app/
+    api/
   components/
   lib/
   server/
   types/
+bot/
+supabase/
+  migrations/
+  seed/
 docs/
 ```
 
-The empty `components` and `server` areas are reserved for future focused issues. This PR does not implement backend routes, Telegram bot behavior, database access, AI calls, or workout logic.
+The empty `api`, `components`, `server`, `bot`, `migrations`, and `seed` areas are reserved for future focused issues. This PR does not implement backend routes, Telegram bot behavior, database access, AI calls, or workout logic.
 
 ## Core Principle
 
