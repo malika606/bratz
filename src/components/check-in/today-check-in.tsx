@@ -231,7 +231,7 @@ function CheckInSummary({
   return (
     <div className="space-y-6">
       <PageHeader
-        description="Ответы сохранены только на этом экране и исчезнут после обновления страницы."
+        description="Ответы существуют только на этом экране и исчезнут после обновления страницы."
         eyebrow="Проверка заполнена"
         title="Вот твоя сводка"
       />
@@ -276,8 +276,8 @@ function CheckInSummary({
 
       <SurfaceCard className="border-dashed bg-transparent">
         <p className="text-sm leading-6 text-[var(--muted)]">
-          Ответы и предпросмотр существуют только на этом экране. Ничего не
-          отправляется и не сохраняется.
+          Ответы и предпросмотр не отправляются на сервер. После завершения
+          сохранится только агрегированная сводка тренировки.
         </p>
       </SurfaceCard>
 
@@ -344,7 +344,7 @@ export function TodayCheckIn() {
   return (
     <form className="space-y-6" noValidate onSubmit={handleSubmit}>
       <PageHeader
-        description="Семь коротких ответов — только локально, без сохранения и расчёта тренировки."
+        description="Семь коротких ответов — локально, без отправки и постоянного сохранения."
         eyebrow="Сегодня"
         title="Как ты себя чувствуешь?"
       />
@@ -357,8 +357,8 @@ export function TodayCheckIn() {
             </StatusPill>
             <h2 className="text-xl font-black">Проверка перед тренировкой</h2>
             <p className="text-sm leading-6 text-[var(--muted)]">
-              Ответы помогут будущему серверному решению, но этот экран сам
-              нагрузку не выбирает.
+              Фиксированные правила соберут демо-предпросмотр. В рабочем
+              продукте решение по безопасности останется на сервере.
             </p>
           </div>
         </div>
@@ -551,7 +551,7 @@ export function TodayCheckIn() {
       </button>
 
       <p className="px-2 text-center text-xs leading-5 text-[var(--muted)]">
-        Ничего не отправляется и не сохраняется после обновления страницы.
+        Ответы не отправляются и исчезнут после обновления страницы.
       </p>
     </form>
   );

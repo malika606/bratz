@@ -22,27 +22,22 @@ export default function HomePage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        description="План виден сразу. Перед стартом — короткая проверка состояния."
-        eyebrow="Главный экран"
+        description="Демо-план виден сразу. Перед стартом — короткая проверка состояния."
+        eyebrow="Локальный MVP"
         title="Сегодня — верх тела"
       />
 
       <SurfaceCard highlighted>
         <div className="space-y-5">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-2">
-              <StatusPill tone="accent">По плану</StatusPill>
-              <div>
-                <h2 className="text-2xl font-black tracking-[-0.035em]">
-                  Спина, руки, осанка
-                </h2>
-                <p className="mt-1 text-sm text-[var(--muted)]">
-                  45 минут · 5 упражнений
-                </p>
-              </div>
-            </div>
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-lg font-black">
-              03
+          <div className="space-y-2">
+            <StatusPill tone="accent">Демо-план</StatusPill>
+            <div>
+              <h2 className="text-2xl font-black tracking-[-0.035em]">
+                Спина, руки, осанка
+              </h2>
+              <p className="mt-1 text-sm text-[var(--muted)]">
+                45 минут · 5 упражнений
+              </p>
             </div>
           </div>
 
@@ -63,7 +58,9 @@ export default function HomePage() {
       </SurfaceCard>
 
       <section className="space-y-3">
-        <SectionTitle aside="2 из 3">Эта неделя</SectionTitle>
+        <SectionTitle aside="Фиксированный пример">
+          Демо-неделя
+        </SectionTitle>
         <SurfaceCard>
           <div className="grid grid-cols-7 gap-2">
             {weekDays.map((day) => (
