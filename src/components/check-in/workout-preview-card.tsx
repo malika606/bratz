@@ -35,8 +35,10 @@ function getPrescription(
 }
 
 export function WorkoutPreviewCard({
+  onStart,
   preview
 }: {
+  onStart?: () => void;
   preview: WorkoutPreview;
 }) {
   return (
@@ -124,10 +126,21 @@ export function WorkoutPreviewCard({
 
       <SurfaceCard className="border-dashed bg-transparent">
         <p className="text-sm leading-6 text-[var(--muted)]">
-          Это локальный mock-предпросмотр. Старт тренировки, сохранение,
-          прогрессия и замены упражнений появятся отдельными задачами.
+          Это локальный предпросмотр. Записи тренировки останутся только на
+          этом экране; прогрессия и замены упражнений появятся отдельными
+          задачами.
         </p>
       </SurfaceCard>
+
+      {onStart ? (
+        <button
+          className="min-h-14 w-full rounded-2xl bg-[var(--foreground)] px-5 text-sm font-extrabold text-[#171319] outline-none transition active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          onClick={onStart}
+          type="button"
+        >
+          Начать тренировку
+        </button>
+      ) : null}
     </section>
   );
 }

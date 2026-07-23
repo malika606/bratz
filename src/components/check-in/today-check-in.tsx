@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { WorkoutPreviewCard } from "@/components/check-in/workout-preview-card";
+import { WorkoutSession } from "@/components/workout/workout-session";
 import { getWorkoutPreview } from "@/lib/workout-recommendation";
 import {
   availableMinutesOptions,
@@ -201,6 +202,7 @@ function CheckInSummary({
   data: TodayCheckInData;
   onEdit: () => void;
 }) {
+  const [workoutStarted, setWorkoutStarted] = useState(false);
   const workoutPreview = getWorkoutPreview({
     checkIn: data,
     plannedFocus: "upper_body"
@@ -213,6 +215,18 @@ function CheckInSummary({
           sorenessLevelLabels[data.soreness[zone]]
         }`
     );
+
+  if (workoutStarted) {
+    return (
+      <WorkoutSession
+        onClose={() => {
+          setWorkoutStarted(false);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        preview={workoutPreview}
+      />
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -267,7 +281,13 @@ function CheckInSummary({
         </p>
       </SurfaceCard>
 
-      <WorkoutPreviewCard preview={workoutPreview} />
+      <WorkoutPreviewCard
+        onStart={() => {
+          setWorkoutStarted(true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        preview={workoutPreview}
+      />
 
       <button
         className="min-h-13 w-full rounded-2xl border border-white/10 bg-white/[0.05] px-5 text-sm font-extrabold text-[var(--foreground)] outline-none hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
