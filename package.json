@@ -7,7 +7,7 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types src/lib/workout-recommendation.test.ts"
+    "test": "node --test --experimental-strip-types src/lib/workout-recommendation.test.ts src/lib/workout-session.test.ts"
   },
   "dependencies": {
     "next": "^16.2.11",
