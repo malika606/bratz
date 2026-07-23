@@ -2,7 +2,7 @@
 
 BRATZ v0.1 is a mobile-first local demo of the core workout loop planned for
 the Telegram Mini App. It is intentionally browser-only: no account, backend,
-Telegram bot, AI service, or deployment is required to run it.
+Telegram bot, or AI service is required to run it.
 
 ## Run locally
 
@@ -25,9 +25,32 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-No environment file is required for the local MVP. `.env.example` contains
-future integration placeholders only. Never commit real tokens, keys, `.env`
-files, or personal data.
+No environment file is required for the local MVP. `.env.example` documents
+the non-secret Pages build flag and future integration placeholders. Never
+commit real tokens, keys, `.env` files, or personal data.
+
+## Public GitHub Pages demo
+
+After the deployment pull request is merged and GitHub Pages is enabled, the
+public static demo is expected at:
+
+`https://malika606.github.io/bratz/`
+
+This is a public demonstration of the local MVP, not a production release,
+Telegram Mini App release, or backend-integrated application. Do not enter real
+personal or health data.
+
+A GitHub Actions workflow runs on pushes to `main`, installs the lockfile
+dependencies, runs tests, typecheck, lint, and a Next.js static export, then
+publishes the generated `out` directory through the official GitHub Pages
+Actions flow. The workflow sets the non-secret build flag
+`GITHUB_PAGES=true`, so the Pages build uses the `/bratz` base path; normal
+local development continues to use `/` at `http://localhost:3000`.
+
+The completed-workout aggregate is still stored only in browser
+`localStorage`. Browser storage is isolated by origin, so data saved on
+`localhost` does not transfer to `malika606.github.io`, and data saved on the
+public demo does not transfer back to localhost.
 
 ## Local MVP walkthrough
 
@@ -79,7 +102,7 @@ git diff --check
 - Telegram bot behavior or Mini App authentication;
 - AI Coach logic;
 - real personal or health data;
-- deployment setup;
+- production deployment, monitoring, or service-level guarantees;
 - calendar, advanced analytics, full nutrition tracking, calories, or macros.
 
 ### Possible v0.2 directions
