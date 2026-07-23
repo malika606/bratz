@@ -7,24 +7,21 @@ import {
 
 const planDays = [
   {
-    day: "Понедельник",
-    date: "20 июля",
+    day: "День 1",
     workout: "Ноги и ягодицы",
-    details: "60 минут · завершено",
+    details: "60 минут · пример завершённого дня",
     status: "Выполнено",
     tone: "success" as const
   },
   {
-    day: "Среда",
-    date: "22 июля",
+    day: "День 2",
     workout: "Всё тело",
-    details: "45 минут · мини-день",
+    details: "45 минут · пример мини-дня",
     status: "Мини-день",
     tone: "warning" as const
   },
   {
-    day: "Сегодня",
-    date: "24 июля",
+    day: "Следующая тренировка",
     workout: "Верх тела",
     details: "45 минут · 5 упражнений",
     status: "Запланировано",
@@ -37,9 +34,9 @@ export default function PlanPage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        description="Три тренировки, достаточно восстановления и никакой гонки."
-        eyebrow="Недельный план"
-        title="Неделя собрана"
+        description="Фиксированный пример из трёх тренировок для проверки локального сценария."
+        eyebrow="Демо-план"
+        title="Неделя для проверки"
       />
 
       <div className="space-y-3">
@@ -49,7 +46,7 @@ export default function PlanPage() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-                    {item.day} · {item.date}
+                    {item.day}
                   </p>
                   <h2 className="mt-2 text-xl font-black tracking-[-0.025em]">
                     {item.workout}
@@ -68,7 +65,8 @@ export default function PlanPage() {
       </div>
 
       <p className="px-2 text-center text-xs leading-5 text-[var(--muted)]">
-        Переносы и выбор фокуса появятся вместе с подключением плана.
+        Создание, перенос и сохранение реального недельного плана не входят в
+        локальную v0.1.
       </p>
     </div>
   );

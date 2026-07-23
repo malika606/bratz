@@ -62,6 +62,39 @@ test("uses recovery for a severe wellbeing signal", () => {
   assert.ok(preview.cautionNoteRu);
 });
 
+test("keeps every red wellbeing signal on a light recovery template", () => {
+  const redSignals = [
+    "weakness",
+    "dizziness",
+    "pain",
+    "cold_sweat",
+    "near_fainting"
+  ] as const;
+
+  for (const currentFeeling of redSignals) {
+    const preview = getWorkoutPreview({
+      checkIn: createCheckIn({
+        currentFeeling,
+        desiredFocus: "lower_glutes"
+      }),
+      plannedFocus: "upper_body"
+    });
+    const exerciseNames = preview.blocks.flatMap((block) =>
+      block.exercises.map((exercise) => exercise.nameRu)
+    );
+
+    assert.equal(preview.focus, "recovery", currentFeeling);
+    assert.equal(preview.variant, "recovery", currentFeeling);
+    assert.equal(preview.intensity, "light", currentFeeling);
+    assert.ok(preview.ruleCodes.includes("wellbeing_signal"), currentFeeling);
+    assert.ok(
+      !exerciseNames.includes("Румынская тяга") &&
+        !exerciseNames.includes("Жим ногами"),
+      currentFeeling
+    );
+  }
+});
+
 test("uses recovery when energy is very low", () => {
   const preview = getWorkoutPreview({
     checkIn: createCheckIn({
