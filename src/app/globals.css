@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f8fafc;
-  --muted: #a1a1aa;
-  --soft: #e4e4e7;
-  --accent: #d7ff4f;
+  --background: #0c0b0e;
+  --surface: #151318;
+  --surface-strong: #1d1a20;
+  --foreground: #f5f1f6;
+  --muted: #aaa2ad;
+  --soft: #ded7e0;
+  --accent: #c28aa5;
+  --accent-soft: #e8ceda;
+  --success: #8eab91;
+  --warning: #c49b65;
+  --border: rgba(255, 255, 255, 0.09);
 }
 
 * {
@@ -14,19 +20,36 @@
 
 html {
   background: var(--background);
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   background:
-    radial-gradient(circle at 20% 0%, rgba(215, 255, 79, 0.12), transparent 30%),
-    linear-gradient(180deg, #09090b 0%, #111113 100%);
+    radial-gradient(circle at 78% -10%, rgba(150, 91, 122, 0.16), transparent 32rem),
+    linear-gradient(180deg, #0c0b0e 0%, #100e12 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(194, 138, 165, 0.34);
 }

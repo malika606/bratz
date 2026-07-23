@@ -3,14 +3,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "BRATZ",
-  description: "Основа Telegram mini app для BRATZ"
+  description: "Личный тренировочный штаб BRATZ в Telegram"
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#09090b"
+  themeColor: "#0c0b0e"
 };
 
 export default function RootLayout({
