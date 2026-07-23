@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LocalProgressOverview } from "@/components/progress/local-progress-overview";
 import {
   PageHeader,
   PrimaryLink,
@@ -83,18 +84,12 @@ export default function HomePage() {
         </SurfaceCard>
       </section>
 
-      <div className="grid grid-cols-2 gap-3">
-        <SurfaceCard className="min-h-36">
-          <p className="text-xs text-[var(--muted)]">Серия</p>
-          <p className="mt-6 text-3xl font-black tracking-[-0.04em]">4</p>
-          <p className="mt-1 text-xs text-[var(--soft)]">стабильные недели</p>
-        </SurfaceCard>
-        <SurfaceCard className="min-h-36">
-          <p className="text-xs text-[var(--muted)]">Последняя</p>
-          <p className="mt-6 text-base font-extrabold">Ноги и ягодицы</p>
-          <p className="mt-1 text-xs text-[var(--success)]">Выполнено</p>
-        </SurfaceCard>
-      </div>
+      <section className="space-y-3">
+        <SectionTitle aside="Только этот браузер">
+          Локальный прогресс
+        </SectionTitle>
+        <LocalProgressOverview compact />
+      </section>
     </div>
   );
 }

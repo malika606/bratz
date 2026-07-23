@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ProteinCheckIn } from "@/components/progress/protein-check-in";
+import { useLocalProgress } from "@/hooks/use-local-progress";
 import {
   createLocalWorkoutSession,
   getWorkoutSessionSummary,
@@ -21,6 +23,10 @@ import {
   type TechniqueRating,
   type WorkoutSessionExerciseLog
 } from "@/types/workout-session";
+import type {
+  ProteinStatus,
+  SavedWorkoutSummary
+} from "@/types/local-progress";
 import type { WorkoutFocus, WorkoutPreview } from "@/types/workout";
 
 const focusLabels: Record<WorkoutFocus, string> = {
@@ -79,17 +85,23 @@ function ChoiceButton({
 
 function WorkoutSummary({
   onClose,
-  session
+  onProteinSelect,
+  savedWorkout,
+  session,
+  storageError
 }: {
   onClose: () => void;
+  onProteinSelect: (status: ProteinStatus) => void;
+  savedWorkout: SavedWorkoutSummary;
   session: LocalWorkoutSession;
+  storageError: string | null;
 }) {
   const summary = getWorkoutSessionSummary(session);
 
   return (
     <div className="space-y-6">
       <PageHeader
-        description="Итог существует только на этом экране и исчезнет после обновления страницы."
+        description="Краткий итог сохранён локально и появится на главном экране и в прогрессе."
         eyebrow="Локальная тренировка"
         title="Тренировка закрыта"
       />
@@ -170,10 +182,17 @@ function WorkoutSummary({
         </SurfaceCard>
       ) : null}
 
+      <ProteinCheckIn
+        currentStatus={savedWorkout.proteinStatus}
+        onSelect={onProteinSelect}
+        storageError={storageError}
+      />
+
       <SurfaceCard className="border-dashed bg-transparent">
         <p className="text-sm leading-6 text-[var(--muted)]">
-          Ничего не отправлено и не сохранено. Белковая проверка, серия и
-          прогресс будут подключены отдельными задачами.
+          В браузере хранится только эта агрегированная сводка и локальные
+          счётчики. Подходы, веса, заметки и ответы о самочувствии не
+          сохраняются.
         </p>
       </SurfaceCard>
 
@@ -195,6 +214,8 @@ export function WorkoutSession({
   onClose: () => void;
   preview: WorkoutPreview;
 }) {
+  const { saveWorkout, setProteinStatus, storageError } =
+    useLocalProgress();
   const [session, setSession] = useState(() =>
     createLocalWorkoutSession({ preview })
   );
@@ -205,6 +226,8 @@ export function WorkoutSession({
   );
   const [confirmPartial, setConfirmPartial] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [savedWorkout, setSavedWorkout] =
+    useState<SavedWorkoutSummary | null>(null);
 
   const completedCount = useMemo(
     () =>
@@ -213,8 +236,19 @@ export function WorkoutSession({
     [session.exercises]
   );
 
-  if (completed) {
-    return <WorkoutSummary onClose={onClose} session={session} />;
+  if (completed && savedWorkout) {
+    return (
+      <WorkoutSummary
+        onClose={onClose}
+        onProteinSelect={(status) => {
+          const updated = setProteinStatus(savedWorkout.id, status);
+          if (updated) setSavedWorkout(updated);
+        }}
+        savedWorkout={savedWorkout}
+        session={session}
+        storageError={storageError}
+      />
+    );
   }
 
   if (session.exercises.length === 0) {
@@ -319,12 +353,18 @@ export function WorkoutSession({
       return;
     }
 
-    setCompleted(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    completeWorkout();
   }
 
   function finishPartialWorkout() {
     setConfirmPartial(false);
+    completeWorkout();
+  }
+
+  function completeWorkout() {
+    const summary = getWorkoutSessionSummary(session);
+    const persistedWorkout = saveWorkout(summary);
+    setSavedWorkout(persistedWorkout);
     setCompleted(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
