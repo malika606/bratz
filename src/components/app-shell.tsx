@@ -2,17 +2,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { appConfig } from "@/lib/app-config";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { BratzLogo, BratzMark } from "@/components/bratz-brand";
 
 function BrandHeader() {
   return (
     <header className="flex items-center justify-between px-1 py-2">
       <Link
-        className="rounded-lg text-sm font-black tracking-[0.28em] text-[var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+        aria-label={`${appConfig.name} — на главную`}
+        className="rounded-lg px-1 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         href="/"
       >
-        {appConfig.name}
+        <BratzLogo decorative />
       </Link>
-      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[var(--muted)]">
+      <span className="rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] px-3 py-1 text-[11px] font-semibold text-[var(--accent-soft)]">
         Личный штаб
       </span>
     </header>
@@ -62,9 +64,10 @@ export function FlowShell({
             </svg>
             На главную
           </Link>
-          <span className="truncate text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            {title}
-          </span>
+          <div className="flex items-center pr-1">
+            <BratzMark />
+            <span className="sr-only">{title}</span>
+          </div>
         </header>
         <main className="pb-[calc(2rem+env(safe-area-inset-bottom))] pt-5">
           {children}

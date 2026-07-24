@@ -61,9 +61,9 @@ export function ProteinCheckIn({
           {proteinStatuses.map((status) => (
             <button
               aria-pressed={currentStatus === status}
-              className={`min-h-14 rounded-2xl border px-3 py-2 text-xs font-extrabold leading-4 outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              className={`min-h-14 rounded-2xl border px-3 py-2 text-xs font-extrabold leading-4 outline-none transition active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                 currentStatus === status
-                  ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent-soft)]"
+                  ? "border-[var(--accent)] bg-[linear-gradient(105deg,rgba(185,92,255,0.22),rgba(255,95,200,0.14))] text-[var(--accent-soft)] shadow-[0_8px_24px_rgba(112,44,161,0.16)]"
                   : "border-white/10 bg-white/[0.035] text-[var(--soft)]"
               }`}
               key={status}

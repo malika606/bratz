@@ -24,8 +24,8 @@ export default function SettingsPage() {
     <div className="space-y-7">
       <PageHeader
         description="Фиксированный пример будущих параметров — без сохранения и реального профиля."
-        eyebrow="Демо-настройки"
-        title="Структура параметров"
+        eyebrow="Твой контроль"
+        title="Настройки"
       />
 
       {settingsGroups.map((group) => (
@@ -65,7 +65,7 @@ export default function SettingsPage() {
       </SurfaceCard>
 
       <p className="px-2 text-center text-xs leading-5 text-[var(--muted)]">
-        Редактирование и сохранение профиля не входят в локальную v0.1.
+        Редактирование и сохранение профиля не входят в локальную v0.2.
       </p>
     </div>
   );

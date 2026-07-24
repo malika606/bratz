@@ -64,7 +64,7 @@ export function BottomNavigation() {
   return (
     <nav
       aria-label="Основная навигация"
-      className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[480px] border-t border-white/[0.08] bg-[#100e12]/95 px-3 pt-2 backdrop-blur-xl"
+      className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[480px] border-t border-[var(--accent)]/15 bg-[#0d0915]/92 px-3 pt-2 shadow-[0_-18px_45px_rgba(9,7,17,0.74)] backdrop-blur-xl"
       style={{ paddingBottom: "max(0.65rem, env(safe-area-inset-bottom))" }}
     >
       <div className="grid grid-cols-4 gap-1">
@@ -75,10 +75,10 @@ export function BottomNavigation() {
           return (
             <Link
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[11px] font-medium transition ${
+              className={`relative flex min-h-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl px-1 text-[11px] font-semibold transition active:scale-[0.97] ${
                 isActive
-                  ? "bg-white/[0.08] text-[var(--foreground)]"
-                  : "text-[var(--muted)] hover:bg-white/[0.04] hover:text-[var(--soft)]"
+                  ? "border border-[var(--accent)]/20 bg-[linear-gradient(145deg,rgba(185,92,255,0.18),rgba(255,95,200,0.08))] text-[var(--accent-soft)] shadow-[0_8px_24px_rgba(112,44,161,0.18)]"
+                  : "border border-transparent text-[var(--muted)] hover:bg-white/[0.04] hover:text-[var(--soft)]"
               }`}
               href={item.href}
               key={item.href}

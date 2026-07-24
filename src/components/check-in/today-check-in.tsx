@@ -99,11 +99,11 @@ function SelectButton({
   return (
     <button
       aria-pressed={selected}
-      className={`min-h-12 rounded-2xl border px-3 text-sm font-bold outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+      className={`min-h-12 rounded-2xl border px-3 text-sm font-bold outline-none transition active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
         compact ? "min-w-0" : "w-full"
       } ${
         selected
-          ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent-soft)]"
+          ? "border-[var(--accent)] bg-[linear-gradient(105deg,rgba(185,92,255,0.22),rgba(255,95,200,0.14))] text-[var(--accent-soft)] shadow-[0_8px_24px_rgba(112,44,161,0.16)]"
           : "border-white/[0.08] bg-white/[0.035] text-[var(--soft)] hover:bg-white/[0.06]"
       }`}
       onClick={onClick}
@@ -231,19 +231,19 @@ function CheckInSummary({
   return (
     <div className="space-y-6">
       <PageHeader
-        description="Ответы существуют только на этом экране и исчезнут после обновления страницы."
-        eyebrow="Проверка заполнена"
-        title="Вот твоя сводка"
+        description="Ответы остаются на этом экране и исчезнут после обновления."
+        eyebrow="Проверка готова"
+        title="План собран"
       />
 
       <SurfaceCard highlighted>
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
             <StatusPill tone="accent">Локально</StatusPill>
-            <h2 className="text-xl font-black">Можно проверить ответы</h2>
+            <h2 className="text-xl font-black">Сверим главное</h2>
           </div>
-          <span aria-hidden="true" className="text-3xl">
-            ✓
+          <span aria-hidden="true" className="text-3xl text-[var(--accent-soft)]">
+            ✦
           </span>
         </div>
       </SurfaceCard>
@@ -308,6 +308,7 @@ export function TodayCheckIn() {
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
 
   const missingSections = useMemo(() => getMissingSections(draft), [draft]);
+  const completedSections = 7 - missingSections.length;
   const hasSafetySignal =
     draft.currentFeeling !== null && draft.currentFeeling !== "normal";
 
@@ -344,23 +345,38 @@ export function TodayCheckIn() {
   return (
     <form className="space-y-6" noValidate onSubmit={handleSubmit}>
       <PageHeader
-        description="Семь коротких ответов — локально, без отправки и постоянного сохранения."
-        eyebrow="Сегодня"
-        title="Как ты себя чувствуешь?"
+        description="7 быстрых ответов. Ничего не отправляем и не сохраняем."
+        eyebrow="Перед стартом"
+        title="Проверим твой темп"
       />
 
       <SurfaceCard highlighted>
-        <div className="flex items-start justify-between gap-4">
-          <div className="space-y-2">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-2">
+              <h2 className="text-xl font-black">Быстрая проверка</h2>
+              <p className="text-sm leading-6 text-[var(--muted)]">
+                Ответы соберут демо-план по фиксированным правилам.
+              </p>
+            </div>
             <StatusPill tone="accent">
-              {7 - missingSections.length} из 7
+              {completedSections} из 7
             </StatusPill>
-            <h2 className="text-xl font-black">Проверка перед тренировкой</h2>
-            <p className="text-sm leading-6 text-[var(--muted)]">
-              Фиксированные правила соберут демо-предпросмотр. В рабочем
-              продукте решение по безопасности останется на сервере.
-            </p>
           </div>
+          <div
+            aria-label={`Заполнено ${completedSections} из 7 разделов`}
+            aria-valuemax={7}
+            aria-valuemin={0}
+            aria-valuenow={completedSections}
+            className="bratz-progress-track"
+            role="progressbar"
+          >
+            <span style={{ width: `${(completedSections / 7) * 100}%` }} />
+          </div>
+          <p className="text-xs leading-5 text-[var(--muted)]">
+            В рабочей версии финальное решение по безопасности останется на
+            сервере.
+          </p>
         </div>
       </SurfaceCard>
 
@@ -377,7 +393,7 @@ export function TodayCheckIn() {
       ) : null}
 
       <FieldSection
-        description="1–3 — мало энергии, 4–6 — средне, 7–10 — можно работать."
+        description="1–3 — бережно, 4–6 — средний темп, 7–10 — рабочий режим."
         error={attemptedSubmit && missingSections.includes("energyLevel")}
         title="Энергия"
       >
@@ -399,7 +415,7 @@ export function TodayCheckIn() {
 
       <FieldSection
         error={attemptedSubmit && missingSections.includes("availableMinutes")}
-        title="Сколько времени есть?"
+        title="Время сегодня"
       >
         <div className="grid grid-cols-3 gap-2">
           {availableMinutesOptions.map((minutes) => (
@@ -421,7 +437,7 @@ export function TodayCheckIn() {
       </FieldSection>
 
       <FieldSection
-        description="Отметь состояние каждой зоны."
+        description="Выбери уровень для каждой зоны."
         error={attemptedSubmit && missingSections.includes("soreness")}
         title="Крепатура"
       >
@@ -450,7 +466,7 @@ export function TodayCheckIn() {
 
       <FieldSection
         error={attemptedSubmit && missingSections.includes("sleepQuality")}
-        title="Как спалось?"
+        title="Сон"
       >
         <div className="grid grid-cols-3 gap-2">
           {sleepQualityOptions.map((quality) => (
@@ -473,7 +489,7 @@ export function TodayCheckIn() {
 
       <FieldSection
         error={attemptedSubmit && missingSections.includes("foodStatus")}
-        title="Еда до тренировки"
+        title="Еда"
       >
         <div className="grid gap-2">
           {foodStatusOptions.map((status) => (
@@ -513,20 +529,20 @@ export function TodayCheckIn() {
         {hasSafetySignal ? (
           <div className="rounded-2xl border border-[var(--warning)]/45 bg-[var(--warning)]/10 p-4">
             <p className="text-sm font-bold text-[#e8cfac]">
-              Сегодня тяжёлую нагрузку не форсируем.
+              Тяжёлую нагрузку сегодня не форсируем.
             </p>
             <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
-              Это спокойное предупреждение, не медицинский вывод и не решение о
-              тренировке. Сначала безопасность, потом амбиции.
+              Это предупреждение, не медицинский вывод и не финальное решение.
+              Сначала безопасность, потом амбиции.
             </p>
           </div>
         ) : null}
       </FieldSection>
 
       <FieldSection
-        description="Это пожелание. Финальный вариант позже определит сервер."
+        description="Это пожелание — правила проверят безопасность."
         error={attemptedSubmit && missingSections.includes("desiredFocus")}
-        title="Желаемый фокус"
+        title="Фокус на сегодня"
       >
         <div className="grid gap-2">
           {desiredFocusOptions.map((focus) => (
@@ -544,14 +560,14 @@ export function TodayCheckIn() {
       </FieldSection>
 
       <button
-        className="min-h-14 w-full rounded-2xl bg-[var(--foreground)] px-5 text-sm font-extrabold text-[#171319] outline-none transition active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+        className="bratz-primary-action min-h-14 w-full rounded-2xl px-5 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
         type="submit"
       >
-        Показать сводку
+        Собрать мой план
       </button>
 
       <p className="px-2 text-center text-xs leading-5 text-[var(--muted)]">
-        Ответы не отправляются и исчезнут после обновления страницы.
+        Только на этом экране. После обновления ответы исчезнут.
       </p>
     </form>
   );

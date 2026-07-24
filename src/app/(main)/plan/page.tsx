@@ -66,7 +66,7 @@ export default function PlanPage() {
 
       <p className="px-2 text-center text-xs leading-5 text-[var(--muted)]">
         Создание, перенос и сохранение реального недельного плана не входят в
-        локальную v0.1.
+        локальную v0.2.
       </p>
     </div>
   );

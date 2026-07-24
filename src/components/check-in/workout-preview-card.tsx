@@ -134,7 +134,7 @@ export function WorkoutPreviewCard({
 
       {onStart ? (
         <button
-          className="min-h-14 w-full rounded-2xl bg-[var(--foreground)] px-5 text-sm font-extrabold text-[#171319] outline-none transition active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          className="bratz-primary-action min-h-14 w-full rounded-2xl px-5 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
           onClick={onStart}
           type="button"
         >
