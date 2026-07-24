@@ -32,28 +32,53 @@ export type ExerciseCategory =
   | "mobility"
   | "cardio";
 
+export const exerciseLibraryCategories = [
+  "glutes",
+  "legs",
+  "upper_body",
+  "back",
+  "arms",
+  "shoulders",
+  "core",
+  "recovery"
+] as const;
+export type ExerciseLibraryCategory =
+  (typeof exerciseLibraryCategories)[number];
+
 export type ExerciseIntensity = "light" | "moderate";
 
 export interface Exercise {
   id: string;
   nameRu: string;
   category: ExerciseCategory;
+  libraryCategory: ExerciseLibraryCategory;
   primaryZones: readonly SorenessZone[];
+  primaryMusclesRu: readonly string[];
   block: WorkoutBlockKind;
-  defaultSets?: number;
+  equipmentRu: string;
+  defaultSets: number;
+  recommendedSetRange: {
+    min: number;
+    max: number;
+  };
+  recommendedRepRangeRu: string;
   repRange?: string;
   durationMinutes?: number;
   techniqueTipRu: string;
+  safetyNoteRu: string | null;
 }
 
 export interface WorkoutExercise {
   exerciseId: string;
   nameRu: string;
   primaryZones: readonly SorenessZone[];
+  primaryMusclesRu?: readonly string[];
+  equipmentRu?: string;
   sets?: number;
   repRange?: string;
   durationMinutes?: number;
   techniqueTipRu: string;
+  safetyNoteRu?: string | null;
 }
 
 export interface WorkoutBlock {

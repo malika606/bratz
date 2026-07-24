@@ -2,8 +2,10 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { WorkoutPreviewCard } from "@/components/check-in/workout-preview-card";
+import { ManualWorkoutBuilder } from "@/components/workout/manual-workout-builder";
 import { WorkoutSession } from "@/components/workout/workout-session";
 import { getWorkoutPreview } from "@/lib/workout-recommendation";
+import type { WorkoutPreview } from "@/types/workout";
 import {
   availableMinutesOptions,
   currentFeelingOptions,
@@ -202,7 +204,8 @@ function CheckInSummary({
   data: TodayCheckInData;
   onEdit: () => void;
 }) {
-  const [workoutStarted, setWorkoutStarted] = useState(false);
+  const [activeWorkoutPreview, setActiveWorkoutPreview] =
+    useState<WorkoutPreview | null>(null);
   const workoutPreview = getWorkoutPreview({
     checkIn: data,
     plannedFocus: "upper_body"
@@ -216,14 +219,14 @@ function CheckInSummary({
         }`
     );
 
-  if (workoutStarted) {
+  if (activeWorkoutPreview) {
     return (
       <WorkoutSession
         onClose={() => {
-          setWorkoutStarted(false);
+          setActiveWorkoutPreview(null);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
-        preview={workoutPreview}
+        preview={activeWorkoutPreview}
       />
     );
   }
@@ -231,9 +234,9 @@ function CheckInSummary({
   return (
     <div className="space-y-6">
       <PageHeader
-        description="Ответы остаются на этом экране и исчезнут после обновления."
+        description="Теперь выбери упражнения сама или возьми готовую подсказку."
         eyebrow="Проверка готова"
-        title="План собран"
+        title="Твой темп понятен"
       />
 
       <SurfaceCard highlighted>
@@ -281,13 +284,36 @@ function CheckInSummary({
         </p>
       </SurfaceCard>
 
-      <WorkoutPreviewCard
-        onStart={() => {
-          setWorkoutStarted(true);
+      <ManualWorkoutBuilder
+        basePreview={workoutPreview}
+        onStart={(manualPreview) => {
+          setActiveWorkoutPreview(manualPreview);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
-        preview={workoutPreview}
       />
+
+      <details className="group rounded-[1.75rem] border border-white/10 bg-white/[0.025] p-5">
+        <summary className="cursor-pointer list-none text-sm font-extrabold outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+          <span className="flex items-center justify-between gap-3">
+            Или посмотреть подсказку по правилам
+            <span
+              aria-hidden="true"
+              className="text-[var(--accent)] transition group-open:rotate-45"
+            >
+              +
+            </span>
+          </span>
+        </summary>
+        <div className="mt-5">
+          <WorkoutPreviewCard
+            onStart={() => {
+              setActiveWorkoutPreview(workoutPreview);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            preview={workoutPreview}
+          />
+        </div>
+      </details>
 
       <button
         className="min-h-13 w-full rounded-2xl border border-white/10 bg-white/[0.05] px-5 text-sm font-extrabold text-[var(--foreground)] outline-none hover:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"

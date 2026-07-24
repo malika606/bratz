@@ -7,6 +7,8 @@ import type {
   WorkoutSetLog
 } from "../types/workout-session.ts";
 
+export const maxWorkoutSetCount = 6;
+
 function createEmptySet(setIndex: number): WorkoutSetLog {
   return {
     setIndex,
@@ -27,7 +29,7 @@ export function createLocalWorkoutSession({
       block.exercises.map((exercise, exerciseIndex) => {
         const plannedSetCount = exercise.durationMinutes
           ? 1
-          : Math.max(1, exercise.sets ?? 1);
+          : Math.min(maxWorkoutSetCount, Math.max(1, exercise.sets ?? 1));
 
         return {
           id: `${block.id}-${blockIndex}-${exercise.exerciseId}-${exerciseIndex}`,
@@ -51,10 +53,26 @@ export function resizeWorkoutSets(
   currentSets: WorkoutSetLog[],
   completedSetCount: number
 ): WorkoutSetLog[] {
-  return Array.from({ length: completedSetCount }, (_, index) => {
+  const safeSetCount = Math.min(
+    maxWorkoutSetCount,
+    Math.max(1, completedSetCount)
+  );
+
+  return Array.from({ length: safeSetCount }, (_, index) => {
     const existing = currentSets[index];
     return existing ?? createEmptySet(index + 1);
   });
+}
+
+export function fillWorkoutSets(
+  currentSets: WorkoutSetLog[],
+  field: "reps" | "weightKg",
+  value: string
+): WorkoutSetLog[] {
+  return currentSets.map((set) => ({
+    ...set,
+    [field]: value
+  }));
 }
 
 function isPositiveInteger(value: string): boolean {
@@ -75,6 +93,12 @@ export function validateWorkoutExercise(
 
   if (log.completedSetCount < 1 || log.sets.length < 1) {
     messages.push("Укажи хотя бы один выполненный подход.");
+  }
+  if (
+    log.completedSetCount > maxWorkoutSetCount ||
+    log.sets.length > maxWorkoutSetCount
+  ) {
+    messages.push("Для одного упражнения можно записать до 6 подходов.");
   }
 
   if (log.exercise.durationMinutes !== undefined) {
