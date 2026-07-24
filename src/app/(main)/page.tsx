@@ -34,7 +34,7 @@ export default function HomePage() {
             <div className="min-w-0 space-y-3">
               <div className="flex flex-wrap gap-2">
                 <StatusPill tone="accent">План на сегодня</StatusPill>
-                <StatusPill>≈ 1 минута до плана</StatusPill>
+                <StatusPill>≈ 1 минута до выбора</StatusPill>
               </div>
               <div>
                 <h2 className="text-2xl font-black tracking-[-0.035em]">
@@ -53,11 +53,11 @@ export default function HomePage() {
               Готова зайти в зал умно, а не хаотично?
             </p>
             <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">
-              Семь быстрых ответов — и у тебя понятный план без случайностей.
+              Короткая проверка — и ты сама соберёшь понятную тренировку.
             </p>
           </div>
 
-          <PrimaryLink href="/check-in">Да, начинаем</PrimaryLink>
+          <PrimaryLink href="/check-in">Собрать тренировку</PrimaryLink>
 
           <Link
             className="block min-h-11 rounded-xl py-3 text-center text-sm font-semibold text-[var(--muted)] outline-none transition hover:text-[var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"

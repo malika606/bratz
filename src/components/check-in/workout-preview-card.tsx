@@ -126,9 +126,8 @@ export function WorkoutPreviewCard({
 
       <SurfaceCard className="border-dashed bg-transparent">
         <p className="text-sm leading-6 text-[var(--muted)]">
-          Это локальный предпросмотр. Записи тренировки останутся только на
-          этом экране; прогрессия и замены упражнений появятся отдельными
-          задачами.
+          Это локальная подсказка по фиксированным правилам. Можно начать её
+          как есть или вернуться к ручному выбору упражнений.
         </p>
       </SurfaceCard>
 
@@ -138,7 +137,7 @@ export function WorkoutPreviewCard({
           onClick={onStart}
           type="button"
         >
-          Начать тренировку
+          Начать подсказанный вариант
         </button>
       ) : null}
     </section>

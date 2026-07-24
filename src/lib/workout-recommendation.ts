@@ -178,26 +178,30 @@ function buildExercise(
       exerciseId: exercise.id,
       nameRu: exercise.nameRu,
       primaryZones: exercise.primaryZones,
+      primaryMusclesRu: exercise.primaryMusclesRu,
+      equipmentRu: exercise.equipmentRu,
       durationMinutes: exercise.durationMinutes,
-      techniqueTipRu: exercise.techniqueTipRu
+      techniqueTipRu: exercise.techniqueTipRu,
+      safetyNoteRu: exercise.safetyNoteRu
     };
   }
 
   const reduceSets = variant === "light" || variant === "short";
   const sets =
-    exercise.defaultSets === undefined
-      ? undefined
-      : reduceSets
-        ? Math.max(2, exercise.defaultSets - 1)
-        : exercise.defaultSets;
+    reduceSets
+      ? Math.max(2, exercise.defaultSets - 1)
+      : exercise.defaultSets;
 
   return {
     exerciseId: exercise.id,
     nameRu: exercise.nameRu,
     primaryZones: exercise.primaryZones,
+    primaryMusclesRu: exercise.primaryMusclesRu,
+    equipmentRu: exercise.equipmentRu,
     sets,
     repRange: exercise.repRange,
-    techniqueTipRu: exercise.techniqueTipRu
+    techniqueTipRu: exercise.techniqueTipRu,
+    safetyNoteRu: exercise.safetyNoteRu
   };
 }
 

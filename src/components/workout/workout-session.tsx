@@ -5,7 +5,9 @@ import { ProteinCheckIn } from "@/components/progress/protein-check-in";
 import { useLocalProgress } from "@/hooks/use-local-progress";
 import {
   createLocalWorkoutSession,
+  fillWorkoutSets,
   getWorkoutSessionSummary,
+  maxWorkoutSetCount,
   resizeWorkoutSets,
   validateWorkoutExercise
 } from "@/lib/workout-session";
@@ -228,6 +230,9 @@ export function WorkoutSession({
   const [completed, setCompleted] = useState(false);
   const [savedWorkout, setSavedWorkout] =
     useState<SavedWorkoutSummary | null>(null);
+  const [quickFillValues, setQuickFillValues] = useState<
+    Record<string, { reps: string; weightKg: string }>
+  >({});
 
   const completedCount = useMemo(
     () =>
@@ -279,7 +284,10 @@ export function WorkoutSession({
   const progressPercent = Math.round(
     (completedCount / session.exercises.length) * 100
   );
-  const maxSetCount = Math.max(1, activeLog.exercise.sets ?? 1);
+  const activeQuickFill = quickFillValues[activeLog.id] ?? {
+    reps: "",
+    weightKg: ""
+  };
 
   function updateActive(
     updater: (current: WorkoutSessionExerciseLog) => WorkoutSessionExerciseLog
@@ -307,6 +315,29 @@ export function WorkoutSession({
       sets: current.sets.map((set) =>
         set.setIndex === setIndex ? { ...set, [field]: value } : set
       )
+    }));
+  }
+
+  function updateQuickFill(
+    field: "reps" | "weightKg",
+    value: string
+  ) {
+    setQuickFillValues((current) => ({
+      ...current,
+      [activeLog.id]: {
+        ...activeQuickFill,
+        [field]: value
+      }
+    }));
+  }
+
+  function applyQuickFill(field: "reps" | "weightKg") {
+    const value = activeQuickFill[field];
+    if (value.trim() === "") return;
+
+    updateActive((current) => ({
+      ...current,
+      sets: fillWorkoutSets(current.sets, field, value)
     }));
   }
 
@@ -448,6 +479,14 @@ export function WorkoutSession({
               <p className="mt-1 text-sm text-[var(--muted)]">
                 План: {getPrescription(activeLog.exercise)}
               </p>
+              {activeLog.exercise.equipmentRu ? (
+                <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                  {activeLog.exercise.equipmentRu}
+                  {activeLog.exercise.primaryMusclesRu?.length
+                    ? ` · ${activeLog.exercise.primaryMusclesRu.join(", ")}`
+                    : ""}
+                </p>
+              ) : null}
             </div>
             <span className="shrink-0 text-3xl font-black text-white/15">
               {String(activeIndex + 1).padStart(2, "0")}
@@ -461,6 +500,11 @@ export function WorkoutSession({
             <p className="mt-2 text-sm leading-6 text-[var(--soft)]">
               {activeLog.exercise.techniqueTipRu}
             </p>
+            {activeLog.exercise.safetyNoteRu ? (
+              <p className="mt-3 border-t border-white/[0.07] pt-3 text-xs leading-5 text-[#e8cfac]">
+                Важно: {activeLog.exercise.safetyNoteRu}
+              </p>
+            ) : null}
           </div>
         </div>
       </SurfaceCard>
@@ -483,7 +527,7 @@ export function WorkoutSession({
             <>
               <label className="block space-y-2">
                 <span className="text-xs font-semibold text-[var(--muted)]">
-                  Выполнено подходов
+                  Подходов · от 1 до 6
                 </span>
                 <select
                   className="min-h-13 w-full rounded-2xl border border-white/10 bg-[var(--surface-strong)] px-4 text-sm font-bold text-[var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
@@ -497,71 +541,156 @@ export function WorkoutSession({
                   }}
                   value={activeLog.completedSetCount}
                 >
-                  {Array.from({ length: maxSetCount }, (_, index) => index + 1).map(
-                    (count) => (
-                      <option key={count} value={count}>
-                        {count}
-                      </option>
-                    )
-                  )}
+                  {Array.from(
+                    { length: maxWorkoutSetCount },
+                    (_, index) => index + 1
+                  ).map((count) => (
+                    <option key={count} value={count}>
+                      {count}
+                    </option>
+                  ))}
                 </select>
               </label>
 
-              <div className="space-y-4">
-                {activeLog.sets.map((set) => (
-                  <fieldset
-                    className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4"
-                    key={set.setIndex}
-                  >
-                    <legend className="px-1 text-xs font-bold text-[var(--muted)]">
-                      Подход {set.setIndex}
-                    </legend>
-                    <div className="grid grid-cols-2 gap-3">
-                      <label className="space-y-2">
-                        <span className="text-xs font-semibold text-[var(--muted)]">
-                          Повторы
-                        </span>
-                        <input
-                          className="min-h-14 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-3 text-center text-xl font-black outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                          inputMode="numeric"
-                          min="1"
-                          onChange={(event) =>
-                            updateSet(
-                              set.setIndex,
-                              "reps",
-                              event.target.value
-                            )
-                          }
-                          placeholder="10"
-                          type="number"
-                          value={set.reps}
-                        />
-                      </label>
-                      <label className="space-y-2">
-                        <span className="text-xs font-semibold text-[var(--muted)]">
-                          Вес, кг
-                        </span>
-                        <input
-                          className="min-h-14 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-3 text-center text-xl font-black outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                          inputMode="decimal"
-                          min="0"
-                          onChange={(event) =>
-                            updateSet(
-                              set.setIndex,
-                              "weightKg",
-                              event.target.value
-                            )
-                          }
-                          placeholder="0"
-                          step="0.5"
-                          type="number"
-                          value={set.weightKg}
-                        />
-                      </label>
-                    </div>
-                  </fieldset>
-                ))}
+              <div className="rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent)]/[0.07] p-4">
+                <div className="mb-4">
+                  <p className="text-sm font-extrabold">
+                    Быстро заполнить все подходы
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                    Один ввод — и значения применятся ко всем активным
+                    подходам. Потом можно поправить любой отдельно.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-2">
+                    <label
+                      className="block text-xs font-semibold text-[var(--muted)]"
+                      htmlFor="quick-fill-reps"
+                    >
+                      Повторы всем
+                    </label>
+                    <input
+                      className="min-h-14 w-full rounded-2xl border border-white/10 bg-black/15 px-3 text-center text-xl font-black outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      id="quick-fill-reps"
+                      inputMode="numeric"
+                      min="1"
+                      onChange={(event) =>
+                        updateQuickFill("reps", event.target.value)
+                      }
+                      placeholder="10"
+                      type="number"
+                      value={activeQuickFill.reps}
+                    />
+                    <button
+                      className="min-h-11 w-full rounded-xl border border-white/10 bg-white/[0.05] px-2 text-xs font-extrabold disabled:opacity-40"
+                      disabled={activeQuickFill.reps.trim() === ""}
+                      onClick={() => applyQuickFill("reps")}
+                      type="button"
+                    >
+                      Применить
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    <label
+                      className="block text-xs font-semibold text-[var(--muted)]"
+                      htmlFor="quick-fill-weight"
+                    >
+                      Вес всем, кг
+                    </label>
+                    <input
+                      className="min-h-14 w-full rounded-2xl border border-white/10 bg-black/15 px-3 text-center text-xl font-black outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      id="quick-fill-weight"
+                      inputMode="decimal"
+                      min="0"
+                      onChange={(event) =>
+                        updateQuickFill("weightKg", event.target.value)
+                      }
+                      placeholder="0"
+                      step="0.5"
+                      type="number"
+                      value={activeQuickFill.weightKg}
+                    />
+                    <button
+                      className="min-h-11 w-full rounded-xl border border-white/10 bg-white/[0.05] px-2 text-xs font-extrabold disabled:opacity-40"
+                      disabled={activeQuickFill.weightKg.trim() === ""}
+                      onClick={() => applyQuickFill("weightKg")}
+                      type="button"
+                    >
+                      Применить
+                    </button>
+                  </div>
+                </div>
               </div>
+
+              <details className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+                <summary className="cursor-pointer list-none text-sm font-extrabold outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+                  <span className="flex items-center justify-between gap-3">
+                    Настроить подходы по отдельности
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--accent)] transition group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </span>
+                </summary>
+                <div className="mt-4 space-y-4">
+                  {activeLog.sets.map((set) => (
+                    <fieldset
+                      className="rounded-2xl border border-white/[0.07] bg-black/10 p-4"
+                      key={set.setIndex}
+                    >
+                      <legend className="px-1 text-xs font-bold text-[var(--muted)]">
+                        Подход {set.setIndex}
+                      </legend>
+                      <div className="grid grid-cols-2 gap-3">
+                        <label className="space-y-2">
+                          <span className="text-xs font-semibold text-[var(--muted)]">
+                            Повторы
+                          </span>
+                          <input
+                            className="min-h-14 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-3 text-center text-xl font-black outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                            inputMode="numeric"
+                            min="1"
+                            onChange={(event) =>
+                              updateSet(
+                                set.setIndex,
+                                "reps",
+                                event.target.value
+                              )
+                            }
+                            placeholder="10"
+                            type="number"
+                            value={set.reps}
+                          />
+                        </label>
+                        <label className="space-y-2">
+                          <span className="text-xs font-semibold text-[var(--muted)]">
+                            Вес, кг
+                          </span>
+                          <input
+                            className="min-h-14 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-3 text-center text-xl font-black outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                            inputMode="decimal"
+                            min="0"
+                            onChange={(event) =>
+                              updateSet(
+                                set.setIndex,
+                                "weightKg",
+                                event.target.value
+                              )
+                            }
+                            placeholder="0"
+                            step="0.5"
+                            type="number"
+                            value={set.weightKg}
+                          />
+                        </label>
+                      </div>
+                    </fieldset>
+                  ))}
+                </div>
+              </details>
             </>
           ) : (
             <label className="block space-y-2">
