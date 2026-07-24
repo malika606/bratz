@@ -89,7 +89,7 @@ export function LocalProgressOverview({
             </p>
           </div>
           <Link
-            className="bratz-primary-action inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] px-4 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="bratz-primary-action inline-flex min-h-12 w-full items-center justify-center rounded-2xl px-4 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             href="/check-in"
           >
             Начать с проверки
@@ -228,7 +228,7 @@ export function LocalProgressOverview({
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <button
-                      className="bratz-primary-action min-h-12 rounded-2xl bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] px-3 text-xs font-extrabold text-white"
+                      className="bratz-primary-action min-h-12 rounded-2xl px-3 text-xs font-extrabold text-white"
                       onClick={() => {
                         clearProgress();
                         setConfirmClear(false);

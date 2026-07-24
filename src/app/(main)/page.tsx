@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BratzMark } from "@/components/bratz-brand";
 import { LocalProgressOverview } from "@/components/progress/local-progress-overview";
 import {
   PageHeader,
@@ -44,9 +45,7 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <div aria-hidden="true" className="bratz-hero-orbit">
-              ✦
-            </div>
+            <BratzMark decorative size="hero" />
           </div>
 
           <div className="rounded-2xl border border-[var(--accent)]/15 bg-black/15 p-4">

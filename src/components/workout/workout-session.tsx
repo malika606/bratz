@@ -665,7 +665,7 @@ export function WorkoutSession({
           ) : null}
 
           <button
-            className="bratz-primary-action min-h-14 w-full rounded-2xl bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] px-5 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="bratz-primary-action min-h-14 w-full rounded-2xl px-5 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             onClick={markActiveComplete}
             type="button"
           >
@@ -699,7 +699,7 @@ export function WorkoutSession({
             </div>
             <div className="grid gap-2">
               <button
-                className="bratz-primary-action min-h-13 rounded-2xl bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] px-4 text-sm font-extrabold text-white"
+                className="bratz-primary-action min-h-13 rounded-2xl px-4 text-sm font-extrabold text-white"
                 onClick={finishPartialWorkout}
                 type="button"
               >

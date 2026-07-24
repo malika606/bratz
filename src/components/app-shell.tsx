@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { appConfig } from "@/lib/app-config";
 import { BottomNavigation } from "@/components/bottom-navigation";
-import { BratzWordmark } from "@/components/bratz-wordmark";
+import { BratzLogo, BratzMark } from "@/components/bratz-brand";
 
 function BrandHeader() {
   return (
@@ -12,7 +12,7 @@ function BrandHeader() {
         className="rounded-lg px-1 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         href="/"
       >
-        <BratzWordmark />
+        <BratzLogo decorative />
       </Link>
       <span className="rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] px-3 py-1 text-[11px] font-semibold text-[var(--accent-soft)]">
         Личный штаб
@@ -65,7 +65,7 @@ export function FlowShell({
             На главную
           </Link>
           <div className="flex items-center pr-1">
-            <BratzWordmark compact />
+            <BratzMark />
             <span className="sr-only">{title}</span>
           </div>
         </header>

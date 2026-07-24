@@ -1,0 +1,15 @@
+:root {
+  --bratz-plum-deep: #210b2f;
+  --bratz-plum-dark: #17071f;
+  --bratz-violet: #6d28d9;
+  --bratz-electric-violet: #b64cff;
+  --bratz-neon-magenta: #e34cff;
+  --bratz-milk: #fff7f0;
+  --bratz-soft-white: #fff9f4;
+
+  --bratz-logo-gradient: linear-gradient(
+    135deg,
+    var(--bratz-violet),
+    var(--bratz-electric-violet)
+  );
+}

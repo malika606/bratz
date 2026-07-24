@@ -90,7 +90,7 @@ export function PrimaryLink({
     <Link
       className={`inline-flex min-h-13 w-full items-center justify-center rounded-2xl px-5 text-center text-sm font-extrabold outline-none transition active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] ${
         variant === "primary"
-          ? "bratz-primary-action bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] text-white"
+          ? "bratz-primary-action text-white"
           : "border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] text-[var(--foreground)] hover:bg-[var(--accent)]/[0.12]"
       }`}
       href={href}
