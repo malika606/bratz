@@ -70,9 +70,9 @@ function ChoiceButton({
   return (
     <button
       aria-pressed={selected}
-      className={`min-h-12 rounded-2xl border px-3 text-xs font-bold outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+      className={`min-h-12 rounded-2xl border px-3 text-xs font-bold outline-none transition active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
         selected
-          ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent-soft)]"
+          ? "border-[var(--accent)] bg-[linear-gradient(105deg,rgba(185,92,255,0.22),rgba(255,95,200,0.14))] text-[var(--accent-soft)]"
           : "border-white/10 bg-white/[0.035] text-[var(--soft)]"
       }`}
       onClick={onClick}
@@ -665,7 +665,7 @@ export function WorkoutSession({
           ) : null}
 
           <button
-            className="min-h-14 w-full rounded-2xl bg-[var(--foreground)] px-5 text-sm font-extrabold text-[#171319] outline-none transition active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="bratz-primary-action min-h-14 w-full rounded-2xl bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] px-5 text-sm font-extrabold text-white outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             onClick={markActiveComplete}
             type="button"
           >
@@ -699,7 +699,7 @@ export function WorkoutSession({
             </div>
             <div className="grid gap-2">
               <button
-                className="min-h-13 rounded-2xl bg-[var(--foreground)] px-4 text-sm font-extrabold text-[#171319]"
+                className="bratz-primary-action min-h-13 rounded-2xl bg-[linear-gradient(105deg,#a44bff,#d24fe3_55%,#f653b9)] px-4 text-sm font-extrabold text-white"
                 onClick={finishPartialWorkout}
                 type="button"
               >

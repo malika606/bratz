@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0c0b0e;
-  --surface: #151318;
-  --surface-strong: #1d1a20;
-  --foreground: #f5f1f6;
-  --muted: #aaa2ad;
-  --soft: #ded7e0;
-  --accent: #c28aa5;
-  --accent-soft: #e8ceda;
-  --success: #8eab91;
-  --warning: #c49b65;
-  --border: rgba(255, 255, 255, 0.09);
+  --background: #090711;
+  --surface: #151020;
+  --surface-strong: #21152f;
+  --foreground: #fcf8ff;
+  --muted: #aaa0b8;
+  --soft: #e8def0;
+  --accent: #b95cff;
+  --accent-bright: #d980ff;
+  --accent-pink: #ff5fc8;
+  --accent-soft: #f1d7ff;
+  --success: #79cfa0;
+  --warning: #dda85f;
+  --border: rgba(223, 186, 255, 0.13);
 }
 
 * {
@@ -24,16 +26,31 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 78% -10%, rgba(150, 91, 122, 0.16), transparent 32rem),
-    linear-gradient(180deg, #0c0b0e 0%, #100e12 100%);
+    radial-gradient(circle at 78% -8%, rgba(185, 92, 255, 0.22), transparent 27rem),
+    radial-gradient(circle at -12% 38%, rgba(255, 95, 200, 0.12), transparent 23rem),
+    linear-gradient(180deg, #0d0917 0%, #090711 58%, #0e0815 100%);
   color: var(--foreground);
   font-family:
     ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.013) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.013) 1px, transparent 1px);
+  background-size: 28px 28px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 68%);
+  pointer-events: none;
 }
 
 button,
@@ -51,5 +68,160 @@ a {
 }
 
 ::selection {
-  background: rgba(194, 138, 165, 0.34);
+  background: rgba(185, 92, 255, 0.42);
+}
+
+.bratz-wordmark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--foreground);
+  font-family: "Arial Black", "Segoe UI Black", ui-sans-serif, sans-serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 950;
+  letter-spacing: 0.115em;
+  line-height: 1;
+  transform: skewX(-7deg);
+}
+
+.bratz-wordmark > span:first-child {
+  background: linear-gradient(105deg, #ffffff 8%, #edcbff 42%, #ff71cf 74%, #ffffff 104%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(202, 104, 255, 0.42));
+}
+
+.bratz-wordmark__spark {
+  position: absolute;
+  top: -0.62rem;
+  right: -0.72rem;
+  color: #ff9dde;
+  font-size: 0.58rem;
+  font-style: normal;
+  text-shadow: 0 0 9px rgba(255, 95, 200, 0.85);
+  transform: skewX(7deg);
+}
+
+.bratz-wordmark--compact {
+  font-size: 0.82rem;
+}
+
+.bratz-wordmark--compact .bratz-wordmark__spark {
+  top: -0.5rem;
+  right: -0.56rem;
+  font-size: 0.48rem;
+}
+
+.bratz-surface {
+  box-shadow:
+    0 18px 50px rgba(4, 2, 10, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.bratz-surface--highlighted {
+  box-shadow:
+    0 24px 70px rgba(75, 20, 116, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.bratz-primary-action {
+  box-shadow:
+    0 12px 30px rgba(185, 92, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.bratz-primary-action:hover {
+  box-shadow:
+    0 15px 36px rgba(212, 80, 212, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.bratz-primary-action:active {
+  box-shadow:
+    0 7px 18px rgba(185, 92, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transform: translateY(1px) scale(0.985);
+}
+
+.bratz-hero-orbit {
+  position: relative;
+  display: grid;
+  width: 4.35rem;
+  height: 4.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(231, 184, 255, 0.28);
+  border-radius: 1.55rem;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.42), transparent 12%),
+    linear-gradient(145deg, rgba(202, 96, 255, 0.9), rgba(255, 77, 187, 0.7));
+  box-shadow:
+    0 14px 34px rgba(185, 92, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  color: white;
+  font-size: 1.65rem;
+  transform: rotate(8deg);
+  animation: hero-glow 3.6s ease-in-out infinite;
+}
+
+.bratz-hero-orbit::after {
+  position: absolute;
+  width: 5.4rem;
+  height: 2.05rem;
+  border: 1px solid rgba(255, 208, 244, 0.32);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.bratz-progress-track {
+  height: 0.38rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.bratz-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-pink));
+  box-shadow: 0 0 16px rgba(222, 87, 232, 0.62);
+  transition: width 260ms ease;
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    transform: rotate(8deg) translateY(0);
+    box-shadow: 0 14px 34px rgba(185, 92, 255, 0.3);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-3px);
+    box-shadow: 0 18px 40px rgba(255, 80, 195, 0.34);
+  }
+}
+
+@media (hover: hover) {
+  .bratz-surface:hover {
+    border-color: rgba(207, 136, 255, 0.2);
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

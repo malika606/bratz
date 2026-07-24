@@ -22,34 +22,46 @@ export default function HomePage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        description="Демо-план виден сразу. Перед стартом — короткая проверка состояния."
-        eyebrow="Локальный MVP"
-        title="Сегодня — верх тела"
+        description="Ты уже здесь — первый шаг сделан. Осталось выбрать темп под сегодняшний день."
+        eyebrow="Твой ход"
+        title="Начнём тренировку?"
       />
 
       <SurfaceCard highlighted>
         <div className="space-y-5">
-          <div className="space-y-2">
-            <StatusPill tone="accent">Демо-план</StatusPill>
-            <div>
-              <h2 className="text-2xl font-black tracking-[-0.035em]">
-                Спина, руки, осанка
-              </h2>
-              <p className="mt-1 text-sm text-[var(--muted)]">
-                45 минут · 5 упражнений
-              </p>
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0 space-y-3">
+              <div className="flex flex-wrap gap-2">
+                <StatusPill tone="accent">План на сегодня</StatusPill>
+                <StatusPill>≈ 1 минута до плана</StatusPill>
+              </div>
+              <div>
+                <h2 className="text-2xl font-black tracking-[-0.035em]">
+                  Верх тела
+                </h2>
+                <p className="mt-1 text-sm text-[var(--muted)]">
+                  Спина, руки, осанка · 45 минут
+                </p>
+              </div>
+            </div>
+            <div aria-hidden="true" className="bratz-hero-orbit">
+              ✦
             </div>
           </div>
 
-          <p className="text-sm leading-6 text-[var(--soft)]">
-            Без героизма, но с делом. Сначала проверим состояние, потом
-            откроем безопасный план.
-          </p>
+          <div className="rounded-2xl border border-[var(--accent)]/15 bg-black/15 p-4">
+            <p className="text-base font-extrabold leading-6 text-[var(--foreground)]">
+              Готова зайти в зал умно, а не хаотично?
+            </p>
+            <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">
+              Семь быстрых ответов — и у тебя понятный план без случайностей.
+            </p>
+          </div>
 
-          <PrimaryLink href="/check-in">Пройти проверку</PrimaryLink>
+          <PrimaryLink href="/check-in">Да, начинаем</PrimaryLink>
 
           <Link
-            className="block min-h-11 rounded-xl py-3 text-center text-sm font-semibold text-[var(--muted)] outline-none hover:text-[var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="block min-h-11 rounded-xl py-3 text-center text-sm font-semibold text-[var(--muted)] outline-none transition hover:text-[var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             href="/plan"
           >
             Посмотреть неделю
@@ -58,8 +70,8 @@ export default function HomePage() {
       </SurfaceCard>
 
       <section className="space-y-3">
-        <SectionTitle aside="Фиксированный пример">
-          Демо-неделя
+        <SectionTitle aside="2 из 3 закрыты">
+          Ритм недели
         </SectionTitle>
         <SurfaceCard>
           <div className="grid grid-cols-7 gap-2">
